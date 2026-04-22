@@ -1,0 +1,74 @@
+<% layout("./layouts/boilerplate")  %>
+
+    <div class="row">
+        <div class="col-8 offset-2">
+    <br>
+    <h1 class="new-heading">Create your new Listing</h1>
+    <form method="POST" 
+    action="/listings" 
+    novalidate
+    class="needs-validation"
+    enctype="multipart/form-data"
+   >
+        <br>
+        <div  class="mb-3">
+            <label for="title" class="form-label">Title</label>
+            <input type="text" name="title"
+            placeholder="Enter the title" 
+            class="form-control" 
+            required
+            > 
+            <div class="invalid-feedback">Please enter title!</div>           
+        </div>  
+        <br><br>
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea name="description"  
+            class="form-control"
+            required
+            >
+        </textarea>
+        <div class="invalid-feedback">Please add description!</div>  
+        </div>
+        <br><br>
+        <div class="mb-3">
+            <label for="image" class="form-label">Upload Image</label>
+            <input name="image"  type="file" class="form-control">
+        </div>
+        <br><br>
+        <div class="row">
+            <div class="mb-3" class="col-md-4">
+                <label for="price" class="form-label">Price</label>
+                <input type="number" name="price" placeholder="Enter the Price" 
+                class="form-control"
+                required
+                >
+                <div class="invalid-feedback">Please include price(in Rupees)</div>  
+            </div>
+            <div class="mb-3" class="col-md-8">
+                <label for="country" class="form-label">Country</label>
+                <input type="text" name="country" placeholder="Specify Country" 
+                class="form-control" 
+                required
+                >
+                <div class="invalid-feedback">Please enter country!</div>  
+            </div>
+        </div>     
+        <br><br>
+        <div class="mb-3">
+            <label for="location" class="form-label">Location</label>
+            <input type="text" name="location" placeholder="Location" 
+            class="form-control"
+            required
+            >
+            <div class="invalid-feedback">Please enter location!</div>  
+        </div>
+        <br><br>
+        <div>
+            <button class="btn btn-dark add-btn">Add</button>
+            <br><br>
+        </div>
+     </form>
+    </div>
+ </div>
+

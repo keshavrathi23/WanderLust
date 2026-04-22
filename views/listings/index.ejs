@@ -1,0 +1,63 @@
+<% layout("./layouts/boilerplate")  %>
+<%if(errorMsg && errorMsg.length){%>
+    <div class="alert alert-danger  alert-dismissible fade show  col-6 offset-3" role="alert">
+            <%=errorMsg%>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <%}%>
+<%if(logoutSuccessMsg && logoutSuccessMsg.length){%>
+    <div class="alert alert-success  alert-dismissible fade show  col-6 offset-3" role="alert">
+            <%=logoutSuccessMsg%>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    <%}%>
+<%if(addListMsg && addListMsg.length){%>
+<div class="alert alert-success  alert-dismissible fade show  col-6 offset-3" role="alert">
+        <%=addListMsg%>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+<%}%>
+<%if(deleteListMsg && deleteListMsg.length){%>
+    <div class="alert alert-success  alert-dismissible fade show  col-6 offset-3" role="alert">
+            <%=deleteListMsg%>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+<%}%>
+<%if(loginSuccessMsg && loginSuccessMsg.length){%>
+    <div class="alert alert-success  alert-dismissible fade show  col-6 offset-3" role="alert">
+            <%=loginSuccessMsg%>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+<%}%>
+    <!-- <form method="GET" action="/listings/new">
+        <button>Create New Listing</button>
+    </form> --> 
+    
+    <!-- since we add that feature in the navbar so no need for a seperate button -->
+ 
+    <!-- for card -->
+     <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-4 mb-3">
+        <%for(let list of listing){%>
+            <a href="/listings/show/<%=list._id%>" class="listing-links">
+            <div class="card col listing-card" >
+                <img src="<%=list.image%>"
+                 class="card-img-top mt-3" 
+                 alt="listing_image"
+                 style="height: 20rem;">
+                 <div class="card ">
+                    <div class="card-img-overlay"></div>
+                </div>
+                <div class="card-body">
+                  <p class="card-text">
+                    <b><%=list.title%></b>
+                    <br>
+                    &#8377; <%=list.price.toLocaleString("en-IN")%> /night
+                  </p>
+                </div>
+            </div>
+        </a>
+            <%}%>     
+     </div>  
+
+
+

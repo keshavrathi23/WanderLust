@@ -1,0 +1,24 @@
+<% layout("./layouts/boilerplate") %>
+
+<div class="container mt-4">
+    <h2>My Bookings</h2>
+    <br>
+
+    <% bookings.forEach(booked => { %>
+        <div class="card mb-3 p-3">
+            <h4><%= booked.listing.title %></h4>
+            <!-- <p>User ID: <%= booked.user._id %></p> -->
+            <p>Booked By : <%= booked.user.username %></p>
+            <p>Total persons : <%=booked.persons%></p>
+            <p>Total Price : ₹<%= booked.totalPrice %></p>
+            <p>Booking Date : <%= new Date(booked.createdAt).toLocaleDateString() %></p>
+            <form action="/listings/show/<%= booked.listing._id %>" method="GET">
+                <button class="btn btn-primary">View Listing</button>
+            </form>
+            <form action="/bookings/<%= booked._id %>?_method=DELETE" method="POST">
+                <button class="btn btn-danger mt-2">Cancel Booking</button>
+            </form>
+        </div>
+    <% }) %>
+</div>
+<br>
